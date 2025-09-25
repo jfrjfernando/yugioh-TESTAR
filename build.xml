@@ -1,11 +1,17 @@
 <project default="compile">
-    <target name="compile">
+    <target name="clean">
+        <delete>
+            <fileset dir="src" includes="**/*.class" />
+        </delete>
+    </target>
+
+    <target name="compile" depends="clean">
         <javac srcdir="src" debug="true"/>
     </target>
 
     <target name="run" depends="compile">
 
-        <java classname="com.gui.mainGUI" fork="true">
+        <java classname="com.game.PlayGame" fork="true">
         <classpath>
             <path location="src" />
         </classpath>
